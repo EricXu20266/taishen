@@ -1,6 +1,6 @@
-﻿## 🚀 泰深 v1.8.9 正式发布
+﻿## 🚀 泰深 v1.9.0 正式发布
 
-Google 订阅接入改用 AGY ACP 通道。
+泰深接入 VS Code，编辑器内直接用智能体。
 
 ### 核心功能
 - DeepSeek V4 全模型支持（V4-Pro / V4-Flash / V4-Flash-vision），前缀缓存命中率 ~99% + 系统提示词瘦身，长会话成本恒定
@@ -23,6 +23,62 @@ Google 订阅接入改用 AGY ACP 通道。
 - AI 自诊断 — 分级分类结构化日志，AI 自己查错、自己修复
 - 定时任务调度器 + 全局会话搜索 + 回收站系统
 - macOS 双架构正式支持（x64 + arm64）
+
+###v1.9.0
+
+- 重大更新，泰深接入 VS Code。现在可以直接在编辑器里使用泰深智能体完成编码任务，不必打开桌面窗口。
+  - 提供两种接入方式：VS Code 官方 Agents 窗口（需 VS Code 1.145 及以上），或泰深自建侧栏扩展（需 VS Code 1.101 及以上）。
+  - 侧栏扩展为独立扩展（taishen-vscode 0.1.0），在 VS Code 扩展市场搜索 taishen 安装；本机需已安装泰深 1.9.0 或更新版本，并启动过一次。
+  - 会话能力沿用桌面端：每轮可选模型、可中途停止、可附带选中代码、当前文件诊断和 @ 文件，工具调用、diff 与审批都在编辑器内完成。
+  - 同一 workspace 只启动一个主机进程，侧栏与官方窗口可同时连接同一台主机。
+  - 主机重启后自动复用上次的端口与令牌，VS Code 里的历史会话直接回来，不用重新配置。
+
+- 增加了「VS Code 智能体」设置页。
+  - 位置：设置 → 扩展与连接 → VS Code 智能体。
+  - 可查看主机运行状态、端口、版本、工作区与接入地址，支持启动、停止、复制地址、一键写入 VS Code 配置。
+  - 新增「随泰深自动启动」开关，默认关闭，下次启动泰深时生效。
+  - 新增权限模式三档：normal（按安全等级弹审批，默认）、auto（不弹审批直接执行）、strict（每一步都要求审批）。
+
+- 增加了桌面端「VSCode 会话」视图。
+  - 入口在「最近会话」行的图标按钮左侧，可在泰深本地会话与 VS Code 会话之间切换。
+  - 会话内容为只读浏览，不改动原会话。
+  - 支持全选与批量操作、删除到回收站、从回收站恢复；列表每页 20 条，滚动到底部加载更多。
+
+- 增加了把 VS Code 会话带回泰深继续的能力。
+  - 会话详情页底部点「在泰深里继续」，把会话摘要和最近若干轮预填到泰深新会话草稿，补充需求后再发送，不会自动发出。
+  - 浏览会话时选中文字，可用选区工具条的「转发给泰深继续」把选中片段作为草稿引用。
+  - 新增内置工具 read_idea_session，泰深可按会话 ID 直接读取 VS Code 会话内容。
+
+- 优化了 VS Code 会话里的完成通知。
+  - 更新前：后台任务或子代理跑完后，侧栏要等你下一次发言才刷新。
+  - 更新后：完成即主动推送到侧栏，唤醒轮不会产生伪造的用户消息。
+
+- Major: Taishen now connects to VS Code. You can use the Taishen agent to complete coding tasks directly in the editor without opening the desktop window.
+  - Two ways to connect: the official VS Code Agents window (VS Code 1.145 or newer), or the Taishen sidebar extension (VS Code 1.101 or newer).
+  - The sidebar extension is a separate extension (taishen-vscode 0.1.0), installed from the VS Code Marketplace by searching for taishen. Taishen 1.9.0 or newer must be installed locally and launched at least once.
+  - Session capabilities match the desktop app: pick the model per message, stop mid-turn, attach the current selection, active file diagnostics and @-file references; tool calls, diffs and approvals all happen inside the editor.
+  - One host process per workspace; the sidebar and the official window can connect to the same host at the same time.
+  - After a host restart, the previous port and token are reused, so existing sessions in VS Code come back without reconfiguration.
+
+- Added a "VS Code Agent" settings page.
+  - Location: Settings → Extensions & Connections → VS Code Agent.
+  - Shows host status, port, version, workspace and connection address; supports start, stop, copy address and one-click write of the VS Code config.
+  - New "Start with Taishen" toggle, off by default, takes effect on the next Taishen launch.
+  - New three permission modes: normal (approve by safety level, default), auto (no approval prompts), strict (approve every step).
+
+- Added a "VSCode sessions" view on the desktop.
+  - The entry sits to the left of the icon buttons in the Recent Sessions row; switch between local Taishen sessions and VS Code sessions.
+  - Session content is read-only and does not change the original session.
+  - Supports select-all and batch actions, move to trash, restore from trash; 20 sessions per page with load-more on scroll.
+
+- Added the ability to bring a VS Code session back into Taishen.
+  - Click "Continue in Taishen" at the bottom of a session to prefill a new Taishen chat draft with the session summary and recent turns; nothing is sent automatically.
+  - Selecting text while browsing a session shows "Forward to Taishen" in the selection toolbar, which adds the selection as a quoted draft.
+  - New built-in tool read_idea_session lets Taishen read a VS Code session by session ID.
+
+- Improved completion notices in VS Code sessions.
+  - Before: after a background task or subagent finished, the sidebar only refreshed on your next message.
+  - Now: completion is pushed to the sidebar immediately, and wake-up turns do not create fake user messages.
 
 ###v1.8.9
 
@@ -1290,16 +1346,16 @@ Google 订阅接入改用 AGY ACP 通道。
 
 
 ### 安装
-- **taishen_setup_1.8.9.exe** — Windows 安装包（推荐）
-- **taishen_1.8.9.zip** — 解压即用免安装版
-- **taishen_1.8.9_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4) 安装包
+- **taishen_setup_1.9.0.exe** — Windows 安装包（推荐）
+- **taishen_1.9.0.zip** — 解压即用免安装版
+- **taishen_1.9.0_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4) 安装包
 
 ### 文件校验（SHA256）
 | 文件 | SHA256 |
 |------|--------|
-| taishen_setup_1.8.9.exe | `03EC6A5C2FF47AB50788310FCA32026A50247F25F9DE2C8A9D12DB9422B01C43` |
-| taishen_1.8.9.zip | `D3BC3C41C45D4B01F724FA044BB5FE8890F8157C08D02535B22F4EFC4062B267` |
-| taishen_1.8.9_macOS_arm64.dmg | `0A7B1B16C80B2BBB6A4322687B3DC86BEF6C11AA57F9DA7CDEEF1D06E3B7D4F2` |
+| taishen_setup_1.9.0.exe | `7E24DD71E4B0DE76D018C4662C5DC5057CDB47B596AA6FBD4913C7ECDBD3D8B4` |
+| taishen_1.9.0.zip | `BF989AD1827EDF0A385ED6EA055D2A494E12F6A9C32C466619B03C90DA0847CB` |
+| taishen_1.9.0_macOS_arm64.dmg | `D172EF4E02F94681FF2B128DC41D06CDBEE9AE4005F5F55712782A7DEF3BA717` |
 
 ---
 

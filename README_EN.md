@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-**By Eric Xu (二班的Eric)** | v1.8.9 | 2026
+**By Eric Xu (二班的Eric)** | v1.9.0 | 2026
 
 ---
 
@@ -239,9 +239,9 @@ From *"user helps AI debug"* to *"AI inspects, fixes, and reports back."*
 
 ### Installation
 
-* **taishen_setup_1.8.9.exe** — Windows Installer (Recommended)
-* **taishen_1.8.9.zip** — Windows Portable Archive
-* **taishen_1.8.9_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4)
+* **taishen_setup_1.9.0.exe** — Windows Installer (Recommended)
+* **taishen_1.9.0.zip** — Windows Portable Archive
+* **taishen_1.9.0_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4)
 
 > 📥 **Downloads:** [GitHub Releases](https://github.com/EricXu20266/taishen/releases)
 
@@ -262,9 +262,9 @@ From *"user helps AI debug"* to *"AI inspects, fixes, and reports back."*
 
 | File | SHA256 |
 |------|--------|
-| taishen_setup_1.8.9.exe | `03EC6A5C2FF47AB50788310FCA32026A50247F25F9DE2C8A9D12DB9422B01C43` |
-| taishen_1.8.9.zip | `D3BC3C41C45D4B01F724FA044BB5FE8890F8157C08D02535B22F4EFC4062B267` |
-| taishen_1.8.9_macOS_arm64.dmg | `0A7B1B16C80B2BBB6A4322687B3DC86BEF6C11AA57F9DA7CDEEF1D06E3B7D4F2` |
+| taishen_setup_1.9.0.exe | `7E24DD71E4B0DE76D018C4662C5DC5057CDB47B596AA6FBD4913C7ECDBD3D8B4` |
+| taishen_1.9.0.zip | `BF989AD1827EDF0A385ED6EA055D2A494E12F6A9C32C466619B03C90DA0847CB` |
+| taishen_1.9.0_macOS_arm64.dmg | `D172EF4E02F94681FF2B128DC41D06CDBEE9AE4005F5F55712782A7DEF3BA717` |
 
 ---
 
