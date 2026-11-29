@@ -1,6 +1,6 @@
 # taishen: A Desktop AI Workbench Born for DeepSeek
 > **Notes and Architectural Philosophy of an Indie Developer**  
-> Author: Eric Xu (二班的Eric) · October 2026 · Current Version: v1.7.4
+> Author: Eric Xu (二班的Eric) · November 2026 · Current Version: v1.9.0
 
 ---
 
@@ -138,11 +138,11 @@ You had to copy it, save it, open another app, realize the formatting broke, and
 
 To smash that box, I spent months rebuilding **Tai An Canvas (泰案)**.
 
-### 1. From Chat Bubbles to 11 Shared Work Surfaces
+### 1. From Chat Bubbles to 13 Shared Work Surfaces
 
 Tai An is not a mere "preview pane." It is a **shared workbench** where human and AI sit side by side. The AI writes on one end, you watch the ink dry on the other, and you can reach out with your hands to edit directly.
 
-In v1.7.4, Tai An includes eleven specialized canvases:
+In v1.9.0, Tai An includes thirteen specialized canvases:
 
 1. **Writing Canvas:** Character-by-character typewriter streaming. As it drafts, you read. Don't like a phrase? Highlight it, and the AI polishes that exact sentence in place instead of re-generating the entire essay.
 2. **Code Canvas:** Integrated Monaco editor with an embedded terminal. It writes code, runs unit tests, and captures output right there. Every diff is presented side-by-side with crisp red/green lines.
@@ -154,7 +154,11 @@ In v1.7.4, Tai An includes eleven specialized canvases:
 8. **PPT Canvas:** One of my most-used features. No more "slides made of screenshots." taishen supports 178 vector shapes, 39 WordArt styles, and 13 native chart types. You can open an existing `.pptx` file from your disk; it deconstructs the layout, swaps data, and exports a 100% editable native PowerPoint file.
 9. **Beads Canvas:** A delightful hobbyist canvas. Convert photos into pixel grids with zero token cost, matching real physical perler bead color palettes and calculating exact bead counts.
 10. **A-Stocks Strategy Canvas:** A quantitative workbench for stock investors. It pairs live market feeds with strategy synthesis: describe your trading intuition in plain language, and taishen structures it into conditional decision logic, waking up for deep inference when conditions trigger.
-11. **Flow Thinking Canvas:** Visualized structural thought. Six node types (from code blocks to interactive ECharts) and three layout engines (tree, timeline, matrix). Unravel tangled thoughts into a clear diagram with one-click PNG export.
+11. **Desktop Canvas:** Brings other apps on your screen into the workbench. Live window preview with three independent authorization layers (monitoring area / upload authorization / action authorization) and six actions (write draft / send / scroll / switch chat / dismiss overlay / ask for help). Every action must carry the frame it was based on—if the frame changes, the action is rejected; when you touch the target window, observation pauses automatically.
+12. **Image Studio Canvas:** An AI image creation workbench: text-to-image, image-to-image, multi-model comparison, plus sketch and region-annotation retouching; finished images land directly in the session output directory.
+13. **Metaphysics Canvas:** Four traditional Chinese divination systems—Liuyao, Da Liu Ren, Zi Wei Dou Shu, and Bazi. Chart data is generated deterministically by the engine (the LLM never computes the chart), switchable between 2D classic boards and 3D armillary and sky-dome views, with separate reading and chart views.
+
+**Flow Thinking Canvas** is the `mode="flow"` mode of the HTML canvas rather than a standalone canvas type—visualized structural thought. Six node types (from code blocks to interactive ECharts), three connection modes, three interaction primitives (drag layout / anchor wiring / right-click annotation), and three layout engines (tree, timeline, matrix), with one-click PNG export.
 
 ### 2. True Bidirectional Editing and Semantic Feedback
 
@@ -257,7 +261,7 @@ From *"user debugs AI"* to *"AI inspects, fixes, and reports back."*
 
 As this note nears its end, I want to share a fact that might sound unusual in traditional engineering, but brings me immense pride:
 
-**From v1.2 to v1.7.4 today, almost all core refactoring, test suites, and this very whitepaper were created inside taishen itself.**
+**From v1.2 to v1.9.0 today, almost all core refactoring, test suites, and this very whitepaper were created inside taishen itself.**
 
 Over the past months, late at night, this was the real development scene:
 
@@ -267,7 +271,7 @@ My screen split between taishen's terminal and code canvas, with the main agent 
 * Before committing, the audit sub-agent scrutinized the diff with cold detachment, catching null pointers, race conditions, and edge cases;
 * Real-world test ledgers were tracked inside the workspace, checked off item by item until all lights turned green.
 
-People asked me early on: *"How could a solo dev build an app with 11 canvases, sandboxed execution, desktop automation, and multi-agent coordination?"*
+People asked me early on: *"How could a solo dev build an app with 13 canvases, sandboxed execution, desktop automation, and multi-agent coordination?"*
 
 The answer: **Because I was never coding alone.** I had an indefatigable engineering squad built out of taishen itself.
 
@@ -300,4 +304,4 @@ See you on the road.
 * **Awesome DeepSeek Agent Showcase:** [https://github.com/EricXu20266/awesome-deepseek-agent-taishen](https://github.com/EricXu20266/awesome-deepseek-agent-taishen)
 * **PR:** [https://github.com/deepseek-ai/awesome-deepseek-agent/pull/295](https://github.com/deepseek-ai/awesome-deepseek-agent/pull/295)
 
-*(Written by Eric Xu, verified and delivered inside taishen v1.7.4 workspace)*
+*(Written by Eric Xu, verified and delivered inside taishen v1.9.0 workspace)*
