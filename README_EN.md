@@ -158,6 +158,22 @@ Streaming replies, document delivery, and confirmation modals are fully routed t
 
 ---
 
+## VS Code Integration
+
+taishen plugs into the editor—complete coding tasks inside VS Code without opening the desktop window.
+
+**Two ways to connect** — the official VS Code Agents window (requires 1.145+), or the taishen sidebar extension (requires 1.101+). The sidebar extension is a standalone extension (taishen-vscode 0.1.0), installed from the VS Code Marketplace by searching for taishen; taishen 1.9.0 or newer must be installed locally and launched at least once.
+
+**Session capabilities match the desktop app** — pick the model per message, stop mid-turn, attach the current selection, active-file diagnostics and @-file references; tool calls, diffs and approvals all happen inside the editor.
+
+**One host, many clients** — a single host process per workspace; the sidebar and the official window can connect to the same host at once. After a host restart, the previous port and token are reused, so existing VS Code sessions come back without reconfiguration.
+
+**A dedicated settings page** — Settings → Extensions & Connections → VS Code Agent: view host status, port, version, workspace and connection address; supports start, stop, copy address and one-click write of the VS Code config. "Start with taishen" is off by default. Three permission modes: normal (approve by safety level, default) / auto (no approval prompts) / strict (approve every step).
+
+**Sessions flow both ways** — the desktop adds a VSCode sessions view in the Recent Sessions row: read-only browsing, select-all and batch actions, move to trash and restore, 20 sessions per page with load-more. "Continue in taishen" at the bottom of a session prefills a new chat draft with the session summary and recent turns; nothing is sent automatically. Selecting text while browsing offers "Forward to taishen" as a quoted draft. The built-in `read_idea_session` tool lets taishen read a VS Code session by session ID.
+
+---
+
 ## External Agent Session Migration
 
 Don't abandon chats accumulated in other tools. taishen can ingest and migrate history from **17+ external agents** — including Claude Code / Cowork, Codex, Cursor, ChatGPT, Gemini, Qoder, Kimi, and WorkBuddy.
