@@ -1,6 +1,6 @@
-﻿## 🚀 泰深 v1.9.0 正式发布
+﻿## 🚀 泰深 v1.9.1 正式发布
 
-泰深接入 VS Code，编辑器内直接用智能体。
+内置浏览器 Agent 安全加固。
 
 ### 核心功能
 - DeepSeek V4 全模型支持（V4-Pro / V4-Flash / V4-Flash-vision），前缀缓存命中率 ~99% + 系统提示词瘦身，长会话成本恒定
@@ -23,6 +23,52 @@
 - AI 自诊断 — 分级分类结构化日志，AI 自己查错、自己修复
 - 定时任务调度器 + 全局会话搜索 + 回收站系统
 - macOS 双架构正式支持（x64 + arm64）
+
+###v1.9.1
+
+- 增加了内置浏览器 Agent 安全加固。
+  - Agent 操控浏览器期间，页面请求摄像头、麦克风、全屏、指针锁定等权限会被直接拒绝，不再弹给用户确认。
+  - 拦截访问云元数据地址与内网地址的请求，Agent 打开的页面不能借道访问本机或内网服务。
+  - 弹窗改为限频限并发，Agent 反复触发弹窗时只保留前两个标签。
+  - Agent 期间下载一律走系统保存对话框，不再静默落盘。
+  - browser_evaluate 新增 isolated 参数，可在独立注入世界执行脚本，与页面自身脚本互不干扰。
+
+- 移除了设置页 Google 订阅 Provider 的前台入口。
+  - 已配置的 Google 订阅仍可继续运行，存量会话不受影响。
+  - 新建会话不再默认选中该 Provider。
+
+- 修复了 Skill 数量较多时子面板顶部被裁剪的问题。
+
+**VS Code 智能体**
+
+- 增加了 VS Code 会话的编辑重发。
+  - 在 VS Code 里编辑已发送的消息并重发时，宿主会截断该轮之后的消息再重新生成，行为与桌面端一致。
+
+- 修复了 auto 权限模式下工具内部审批不生效、审批卡一直等待的问题。
+  - 设置页切换权限模式后立即推送到运行中的主机，无需重启。
+  - 主机超时或取消时审批卡正常收回。
+
+- Added Agent security hardening for the built-in browser.
+  - While the Agent controls the browser, page requests for camera, microphone, fullscreen, pointer lock and similar permissions are denied outright instead of prompting you.
+  - Requests to cloud metadata endpoints and private network addresses are blocked, so pages opened by the Agent cannot reach the local machine or intranet services.
+  - Popups are rate- and concurrency-limited; when the Agent triggers popups repeatedly, only the first two tabs are kept.
+  - Downloads during Agent control always go through the system save dialog instead of being saved silently.
+  - browser_evaluate gains an isolated parameter to run scripts in an isolated world without interfering with the page's own scripts.
+
+- Removed the front-end entry for the Google subscription Provider in Settings.
+  - A configured Google subscription keeps working; existing sessions are unaffected.
+  - New sessions no longer select this Provider by default.
+
+- Fixed the Skill sub-panel being clipped at the top when there are many skills.
+
+**VS Code Agent**
+
+- Added edit-and-resend for VS Code sessions.
+  - Editing a sent message and resending in VS Code truncates the messages after that turn and regenerates, matching the desktop behavior.
+
+- Fixed tool-internal approvals not taking effect under auto permission mode, and approval cards waiting forever.
+  - Switching the permission mode in Settings is pushed to the running host immediately, no restart needed.
+  - Approval cards are withdrawn correctly when the host times out or cancels.
 
 ###v1.9.0
 
@@ -1346,16 +1392,16 @@
 
 
 ### 安装
-- **taishen_setup_1.9.0.exe** — Windows 安装包（推荐）
-- **taishen_1.9.0.zip** — 解压即用免安装版
-- **taishen_1.9.0_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4) 安装包
+- **taishen_setup_1.9.1.exe** — Windows 安装包（推荐）
+- **taishen_1.9.1.zip** — 解压即用免安装版
+- **taishen_1.9.1_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4) 安装包
 
 ### 文件校验（SHA256）
 | 文件 | SHA256 |
 |------|--------|
-| taishen_setup_1.9.0.exe | `7E24DD71E4B0DE76D018C4662C5DC5057CDB47B596AA6FBD4913C7ECDBD3D8B4` |
-| taishen_1.9.0.zip | `BF989AD1827EDF0A385ED6EA055D2A494E12F6A9C32C466619B03C90DA0847CB` |
-| taishen_1.9.0_macOS_arm64.dmg | `D172EF4E02F94681FF2B128DC41D06CDBEE9AE4005F5F55712782A7DEF3BA717` |
+| taishen_setup_1.9.1.exe | `C5DDF859C5F77369DF63A1DC2D82C58A06714512A67D58E3B45F695FB809FA99` |
+| taishen_1.9.1.zip | `0CB864D3A5D82D08FB1496FB7DF7F05CBC17BE91CDBE0BD3CC28591261E011C3` |
+| taishen_1.9.1_macOS_arm64.dmg | `（CI 构建后回填）` |
 
 ---
 

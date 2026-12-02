@@ -2,7 +2,7 @@
 
 [English](README_EN.md) | 中文
 
-**二班的Eric作品** | v1.9.0 | 2026
+**二班的Eric作品** | v1.9.1 | 2026
 
 ---
 
@@ -270,9 +270,9 @@
 
 ### 安装
 
-- **taishen_setup_1.9.0.exe** — Windows 安装包（推荐）
-- **taishen_1.9.0.zip** — Windows 解压即用免安装版
-- **taishen_1.9.0_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4) 安装包
+- **taishen_setup_1.9.1.exe** — Windows 安装包（推荐）
+- **taishen_1.9.1.zip** — Windows 解压即用免安装版
+- **taishen_1.9.1_macOS_arm64.dmg** — macOS Apple Silicon (M1-M4) 安装包
 
 > 📥 **下载地址：** [GitHub Releases](https://github.com/EricXu20266/taishen/releases) — 进入页面后选择最新版本，在「Assets」中下载。
 
@@ -294,9 +294,9 @@
 
 | 文件 | SHA256 |
 |------|--------|
-| taishen_setup_1.9.0.exe | `7E24DD71E4B0DE76D018C4662C5DC5057CDB47B596AA6FBD4913C7ECDBD3D8B4` |
-| taishen_1.9.0.zip | `BF989AD1827EDF0A385ED6EA055D2A494E12F6A9C32C466619B03C90DA0847CB` |
-| taishen_1.9.0_macOS_arm64.dmg | `D172EF4E02F94681FF2B128DC41D06CDBEE9AE4005F5F55712782A7DEF3BA717` |
+| taishen_setup_1.9.1.exe | `C5DDF859C5F77369DF63A1DC2D82C58A06714512A67D58E3B45F695FB809FA99` |
+| taishen_1.9.1.zip | `0CB864D3A5D82D08FB1496FB7DF7F05CBC17BE91CDBE0BD3CC28591261E011C3` |
+| taishen_1.9.1_macOS_arm64.dmg | `（CI 构建后回填）` |
 
 ---
 
